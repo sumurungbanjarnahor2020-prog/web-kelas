@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistem Kelas</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-graduation-cap"></i> Sistem Kelas</h2>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="#" class="menu-item active" data-page="dashboard">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="menu-item" data-page="classes">
+                <i class="fas fa-book"></i>
+                <span>Kelas Saya</span>
+            </a>
+            <a href="#" class="menu-item" data-page="assignments">
+                <i class="fas fa-tasks"></i>
+                <span>Tugas</span>
+            </a>
+            <a href="#" class="menu-item" data-page="grades">
+                <i class="fas fa-chart-bar"></i>
+                <span>Nilai</span>
+            </a>
+            <a href="#" class="menu-item" data-page="schedule">
+                <i class="fas fa-calendar"></i>
+                <span>Jadwal</span>
+            </a>
+            <a href="#" class="menu-item" data-page="messages">
+                <i class="fas fa-envelope"></i>
+                <span>Pesan</span>
+                <span class="badge">3</span>
+            </a>
+            <a href="#" class="menu-item" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>Pengaturan</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navigation Bar -->
+        <div class="navbar">
+            <div class="navbar-left">
+                <h3 id="pageTitle">Dashboard</h3>
+            </div>
+
+            <div class="navbar-right">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Cari kelas atau tugas...">
+                </div>
+
+                <div class="navbar-icons">
+                    <button class="icon-btn notification-btn" title="Notifikasi">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">5</span>
+                    </button>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=John+Doe&background=6366f1&color=fff" alt="User Avatar">
+                        <div class="profile-dropdown">
+                            <a href="#" class="profile-item">
+                                <i class="fas fa-user"></i>
+                                <span>Profil Saya</span>
+                            </a>
+                            <a href="#" class="profile-item">
+                                <i class="fas fa-cog"></i>
+                                <span>Pengaturan</span>
+                            </a>
+                            <hr>
+                            <a href="#" class="profile-item logout" id="logoutBtnTop">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Logout</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Content -->
+        <div class="content">
+            <!-- Dashboard Page -->
+            <div class="page-section" id="dashboard-page">
+                <!-- Welcome Card -->
+                <div class="welcome-card">
+                    <div class="welcome-content">
+                        <h1>Selamat datang, <span id="userName">John Doe</span>! 👋</h1>
+                        <p>Hari ini adalah <span id="currentDate"></span></p>
+                    </div>
+                    <div class="welcome-icon">
+                        <i class="fas fa-smile-wink"></i>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #d4af37, #c9a961);">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Kelas Aktif</h3>
+                            <p class="stat-value">5</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #d4af37, #c9a961);">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Tugas Pending</h3>
+                            <p class="stat-value">3</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #d4af37, #c9a961);">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Nilai Rata-rata</h3>
+                            <p class="stat-value">85%</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #d4af37, #c9a961);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Pesan Baru</h3>
+                            <p class="stat-value">3</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Classes -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2>Kelas Terbaru</h2>
+                        <a href="#" class="view-all">Lihat Semua</a>
+                    </div>
+
+                    <div class="classes-list">
+                        <div class="class-item">
+                            <div class="class-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div class="class-info">
+                                <h3>Pemrograman Web</h3>
+                                <p>Instruktur: Budi Santoso</p>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 75%"></div>
+                                </div>
+                                <small>75% Selesai</small>
+                            </div>
+                            <button class="class-btn">
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+                        <div class="class-item">
+                            <div class="class-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div class="class-info">
+                                <h3>Basis Data</h3>
+                                <p>Instruktur: Andi Wijaya</p>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 60%"></div>
+                                </div>
+                                <small>60% Selesai</small>
+                            </div>
+                            <button class="class-btn">
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+                        <div class="class-item">
+                            <div class="class-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div class="class-info">
+                                <h3>Pengembangan Mobile</h3>
+                                <p>Instruktur: Siti Nurhaliza</p>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 45%"></div>
+                                </div>
+                                <small>45% Selesai</small>
+                            </div>
+                            <button class="class-btn">
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Tasks -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2>Tugas Mendatang</h2>
+                        <a href="#" class="view-all">Lihat Semua</a>
+                    </div>
+
+                    <div class="tasks-list">
+                        <div class="task-item">
+                            <div class="task-checkbox">
+                                <input type="checkbox">
+                            </div>
+                            <div class="task-info">
+                                <h4>Membuat Website Portfolio</h4>
+                                <small>Pemrograman Web • Deadline: 25 Sept 2024</small>
+                            </div>
+                            <span class="priority-badge high">Tinggi</span>
+                        </div>
+
+                        <div class="task-item">
+                            <div class="task-checkbox">
+                                <input type="checkbox">
+                            </div>
+                            <div class="task-info">
+                                <h4>Query Database Join</h4>
+                                <small>Basis Data • Deadline: 28 Sept 2024</small>
+                            </div>
+                            <span class="priority-badge medium">Medium</span>
+                        </div>
+
+                        <div class="task-item">
+                            <div class="task-checkbox">
+                                <input type="checkbox">
+                            </div>
+                            <div class="task-info">
+                                <h4>UI Design Mobile App</h4>
+                                <small>Pengembangan Mobile • Deadline: 30 Sept 2024</small>
+                            </div>
+                            <span class="priority-badge low">Rendah</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Placeholder for other pages -->
+            <div class="page-section" id="classes-page" style="display: none;">
+                <h1>Kelas Saya</h1>
+                <p>Halaman Kelas Saya</p>
+            </div>
+
+            <div class="page-section" id="assignments-page" style="display: none;">
+                <h1>Tugas</h1>
+                <p>Halaman Tugas</p>
+            </div>
+
+            <div class="page-section" id="grades-page" style="display: none;">
+                <h1>Nilai</h1>
+                <p>Halaman Nilai</p>
+            </div>
+
+            <div class="page-section" id="schedule-page" style="display: none;">
+                <h1>Jadwal</h1>
+                <p>Halaman Jadwal</p>
+            </div>
+
+            <div class="page-section" id="messages-page" style="display: none;">
+                <h1>Pesan</h1>
+                <p>Halaman Pesan</p>
+            </div>
+
+            <div class="page-section" id="settings-page" style="display: none;">
+                <h1>Pengaturan</h1>
+                <p>Halaman Pengaturan</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>
